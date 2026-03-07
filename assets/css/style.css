@@ -998,8 +998,8 @@ p { color: var(--text-secondary); max-width: 65ch; }
 
 /* ---------- 18. Print ---------- */
 @media print {
-  @page { size: A4; margin: 1.5cm; }
-  body { background: #fff !important; color: #000 !important; }
+  @page { size: A4; margin: 0; }
+  body { background: #fff !important; color: #000 !important; padding: 1.5cm !important; }
   .navbar, .footer, .resume-toolbar, .theme-toggle { display: none !important; }
   .resume-page {
     box-shadow: none !important;
