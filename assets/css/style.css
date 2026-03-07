@@ -1007,7 +1007,9 @@ p { color: var(--text-secondary); max-width: 65ch; }
     padding: 0 !important;
     max-width: 100% !important;
     border-radius: 0 !important;
+    min-height: auto !important;
   }
+  .resume-body { grid-template-columns: 65% 35% !important; }
   .resume-header { border-bottom-color: #000 !important; }
   .resume-header h1 { color: #000 !important; }
   .resume-section h2 { color: #333 !important; border-bottom-color: #ccc !important; }
@@ -1015,5 +1017,5 @@ p { color: var(--text-secondary); max-width: 65ch; }
   .resume-entry .resume-meta, .resume-entry li { color: #333 !important; }
   .resume-header .resume-contact a { color: #333 !important; }
   .tag { background: #eee !important; color: #333 !important; }
-  .resume-section, .resume-entry { break-inside: avoid; }
+  .resume-entry { break-inside: avoid; }
 }
