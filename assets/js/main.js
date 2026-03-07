@@ -178,20 +178,64 @@
   function renderExperience(d) {
     var tl = document.getElementById('timeline');
     if (!tl) return;
-    tl.innerHTML = d.experience.map(function (e) {
+
+    // Merge experience + education into a single timeline, sorted by start year descending
+    function extractYear(dateStr) {
+      var match = dateStr.match(/(\d{4})/);
+      return match ? parseInt(match[1]) : 0;
+    }
+    var entries = [];
+    d.experience.forEach(function (e) {
+      entries.push({ type: 'work', data: e, sort: extractYear(e.date) });
+    });
+    d.education.forEach(function (e) {
+      entries.push({ type: 'edu', data: e, sort: extractYear(e.date) });
+    });
+    entries.sort(function (a, b) { return b.sort - a.sort; });
+
+    // Update grid columns count
+    var colCount = entries.length;
+    var items = entries.map(function (entry, i) {
+      var col = i + 1;
+      if (entry.type === 'edu') {
+        var ed = entry.data;
+        return '<div class="timeline-item reveal" data-delay="' + (i * 100) + '" style="grid-column:' + col + '">' +
+          '<div class="timeline-dot"></div>' +
+          '<p class="timeline-date">' + esc(ed.date) + '</p>' +
+          '<div class="timeline-card edu-card">' +
+          '<h3>' + esc(ed.degree) + '</h3>' +
+          '<p class="company">' + esc(ed.school) + '</p>' +
+          '<p class="card-summary">' + esc(ed.location) + '</p>' +
+          '</div></div>';
+      }
+      var e = entry.data;
       var tags = e.tags.length ? '<div class="timeline-tags">' +
         e.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
         '</div>' : '';
-      return '<div class="timeline-item reveal" data-delay="100">' +
+      return '<div class="timeline-item reveal" data-delay="' + (i * 100) + '" style="grid-column:' + col + '">' +
         '<div class="timeline-dot"></div>' +
         '<p class="timeline-date">' + esc(e.date) + '</p>' +
         '<div class="timeline-card">' +
         '<h3>' + esc(e.role) + '</h3>' +
         '<p class="company">' + esc(e.company) + '</p>' +
+        '<p class="card-summary">' + esc(e.description) + '</p>' +
+        '<div class="card-details">' +
         '<p>' + esc(e.description) + '</p>' +
         '<ul>' + e.achievements.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' +
-        tags + '</div></div>';
+        '</div>' +
+        tags +
+        '<p class="expand-hint">+ details</p>' +
+        '</div></div>';
     }).join('');
+
+    tl.innerHTML = '<div class="timeline-track" style="grid-template-columns:repeat(' + colCount + ',280px)">' + items + '</div>';
+
+    // Click to expand/collapse work cards
+    tl.querySelectorAll('.timeline-card:not(.edu-card)').forEach(function (card) {
+      card.addEventListener('click', function () {
+        card.classList.toggle('expanded');
+      });
+    });
   }
 
   function renderResume(d) {
@@ -357,6 +401,30 @@
           window.print();
           setTimeout(function () { applyTheme(prevTheme); }, 500);
         }, 100);
+      });
+    }
+
+    // Timeline scroll hints
+    var tlScroll = document.querySelector('.timeline');
+    var tlLeft = document.getElementById('tl-left');
+    var tlRight = document.getElementById('tl-right');
+    if (tlScroll && tlLeft && tlRight) {
+      function updateHints() {
+        var sl = tlScroll.scrollLeft;
+        var maxScroll = tlScroll.scrollWidth - tlScroll.clientWidth;
+        tlLeft.classList.toggle('hidden', sl < 10);
+        tlRight.classList.toggle('hidden', sl > maxScroll - 10);
+      }
+      tlScroll.addEventListener('scroll', updateHints, { passive: true });
+      window.addEventListener('resize', updateHints);
+      // Initial check after content loads
+      setTimeout(updateHints, 300);
+
+      tlLeft.addEventListener('click', function () {
+        tlScroll.scrollBy({ left: -400, behavior: 'smooth' });
+      });
+      tlRight.addEventListener('click', function () {
+        tlScroll.scrollBy({ left: 400, behavior: 'smooth' });
       });
     }
 

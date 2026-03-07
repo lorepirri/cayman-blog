@@ -49,9 +49,17 @@
       <div class="section-header reveal">
         <p class="section-label">Career Path</p>
         <h2>Work Experience</h2>
-        <p>A journey across mobile, infrastructure, and AI — from Samsung to Meta.</p>
+        <p>From NIT Srinagar to Meta — a journey across academia, mobile, and AI infrastructure.</p>
       </div>
-      <div class="timeline" id="timeline"></div>
+      <div class="timeline-wrap">
+        <button class="timeline-hint timeline-hint-left hidden" id="tl-left" aria-label="Scroll left">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="timeline-hint timeline-hint-right" id="tl-right" aria-label="Scroll right">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="timeline" id="timeline"></div>
+      </div>
     </div>
   </section>
 
