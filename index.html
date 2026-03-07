@@ -1,663 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<title>NMTiwari</title>
-
-	<!-- Meta -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Responsive Resume Template">
-	<meta name="author" content="Xiaoying Riley at 3rd Wave Media">
-	<link rel="shortcut icon" href="favicon.ico">
-
-	<!-- Google Font -->
-	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
-
-	<!-- FontAwesome JS-->
-	<script defer src="assets/fontawesome/js/all.min.js"></script>
-
-	<!-- Theme CSS -->
-	<link id="theme-style" rel="stylesheet" href="assets/css/pillar-5.css">
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitin Mukesh Tiwari — Software Engineer</title>
+  <meta name="description" content="Portfolio of Nitin Mukesh Tiwari — Senior Software Engineer with 10+ years building mobile and infrastructure solutions.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-	<article class="resume-wrapper text-center position-relative">
-		<div class="resume-wrapper-inner mx-auto text-start bg-white shadow-lg">
-			<header class="resume-header pt-4 pt-md-0">
-				<div class="row">
-					<!-- <div class="col-block col-md-auto resume-picture-holder text-center text-md-start">
-				        <img class="picture" src="assets/images/profile.jpg" alt="">
-				    </div>//col -->
-					<div class="col">
-						<div class="row p-4 justify-content-center justify-content-md-between">
-							<div class="primary-info col-auto">
-								<h1 class="name mt-0 mb-1 text-white text-uppercase text-uppercase">Nitin Mukesh Tiwari
-								</h1>
-								<div class="title mb-3">Software Engineer</div>
-								<ul class="list-unstyled">
-									<li class="mb-2"><a class="text-link" href="#"><i class="far fa-envelope fa-fw me-2"
-												data-fa-transform="grow-3"></i>nitinmukesh.t@gmail.com</a></li>
-									<li><a class="text-link" href="#"><i class="fas fa-mobile-alt fa-fw me-2"
-												data-fa-transform="grow-6"></i>+1650-863-8437</a></li>
-								</ul>
-							</div>
-							<!--//primary-info-->
-							<div class="secondary-info col-auto mt-2">
-								<ul class="resume-social list-unstyled">
-									<li class="mb-3"><a class="text-link"
-											href="https://www.linkedin.com/in/nmtiwari/"><span
-												class="fa-container text-center me-2"><i
-													class="fab fa-linkedin-in fa-fw"></i></span>linkedin.com/in/nmtiwari/</a>
-									</li>
-									<li class="mb-3"><a class="text-link" href="https://github.com/nmtiwari"><span
-												class="fa-container text-center me-2"><i
-													class="fab fa-github-alt fa-fw"></i></span>github.com/nmtiwari</a>
-									</li>
-									<li class="mb-3"><a class="text-link" href="https://medium.com/@nmtdevelops"><span
-												class="fa-container text-center me-2"><i
-													class="fab fa-medium-m"></i></span>medium.com/@nmtdevelops</a></li>
-									<li><a class="text-link" href="#"><span class="fa-container text-center me-2"><i
-													class="fas fa-globe"></i></span>nmtiwari.github.io</a></li>
-								</ul>
-							</div>
-							<!--//secondary-info-->
-						</div>
-						<!--//row-->
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="brace">{</span>NMT<span class="brace">}</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav-mobile">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
 
-					</div>
-					<!--//col-->
-				</div>
-				<!--//row-->
-			</header>
-			<div class="resume-body p-5">
-				<!-- <section class="resume-section summary-section mb-5">
-					<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Career Summary</h2>
-					<div class="resume-section-content">
-						<p class="mb-0">Summarise your career here. <a class="text-reset text-link"
-								href="https://themes.3rdwavemedia.com/resources/sketch-template/pillar-sketch-sketch-resume-template-for-developers/"
-								target="_blank">You can make a PDF version of your resume using our free Sketch template
-								here</a>. Aenean commodo ligula eget dolor aenean massa. Cum sociis natoque penatibus et
-							magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec,
-							pellentesque eu. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo
-							ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient
-							montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium
-							quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec,
-							vulputate eget. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p>
-					</div>
-				</section> -->
-				<!--//summary-section-->
-				<div class="row">
-					<div class="col-lg-9">
-						<section class="resume-section experience-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Work Experience
-							</h2>
-							<div class="resume-section-content">
-								<div class="resume-timeline position-relative">
-									<article class="resume-timeline-item position-relative pb-5">
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-greeting">// Hello, world</p>
+      <img src="" alt="" class="hero-photo">
+      <h1 class="hero-name"></h1>
+      <p class="hero-title"></p>
+      <p class="hero-tagline"></p>
+      <div class="hero-ctas">
+        <a href="experience.html" class="btn btn-primary">View Experience</a>
+        <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
 
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Senior Software
-													Engineer</h3>
-												<!-- <div class="resume-company-name ms-auto">Hotstar</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">Meta Platforms</div>
-											<div class="resume-position-time">2021 - Present</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<p>Experienced Software Engineer (E5) at Meta, leading AI Inference Platform initiatives for robust, scalable model serving, and previously drove secure, cross-platform messaging solutions—including end-to-end encryption—for millions of users on Instagram and Meta applications.</p>
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Achievements:
-											</h4>
-											<!-- <p>Improved overall watch time of Android application by implementing PIP.</p> -->
-											<ul>
-												<li>Experienced Software Engineer (E5) at Meta, leading critical initiatives for the AI Inference Platform to support large-scale model serving, including lifecycle management, scaling, versioning, and gradual traffic control.</li>
-												<li>Before Artificial Intelligence I worked in the messaging domain and spearheaded the implementation of end-to-end encryption for Instagram Universe, ensuring secure and scalable messaging workflows with encrypted, backup-based message history.</li>
-												<li>Founding member of the Messaging SDK team, enabled rapid messaging integrations across multiple applications. Oversaw the development of robust cross-platform integration layers for both Android and iOS. Proven track record in planning, executing, and delivering high-quality, maintainable, and scalable software solutions through effective cross-functional collaboration, rigorous code reviews, and a strong commitment to industry best practices. Proactively troubleshoot issues, drive process improvements, and stay at the forefront of emerging technologies in software development.</li>
-											</ul>
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Android</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">iOS</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Infra</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Machine Learning</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">VR/AR Headsets</span>
-												</li>
-												<!-- <li class="list-inline-item"><span class="badge bg-secondary badge-pill">PostgresSQL</span></li> -->
-											</ul>
-										</div>
-										<!--//resume-timeline-item-desc-->
+  <!-- Highlights -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Career Highlights</p>
+        <h2>At a Glance</h2>
+      </div>
+      <div class="highlights" id="highlights"></div>
+    </div>
+  </section>
 
-									</article>		
-									<article class="resume-timeline-item position-relative pb-5">
+  <!-- Skills Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Technical Skills</p>
+        <h2>What I Work With</h2>
+      </div>
+      <div class="skills-grid" id="skills"></div>
+    </div>
+  </section>
 
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Senior Software
-													Engineer</h3>
-												<!-- <div class="resume-company-name ms-auto">Hotstar</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">Hotstar</div>
-											<div class="resume-position-time">2020 - 2021</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<p>I worked as lead engineer for Android platform and was responsible for
-												performance and stability of the player component across Android,
-												Firestick and Android TV platforms.</p>
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Achievements:
-											</h4>
-											<!-- <p>Improved overall watch time of Android application by implementing PIP.</p> -->
-											<ul>
-												<li>Improved watch time on mobile app by implementing Picture in picture
-													support.</li>
-												<li>Impemented subscription management for Live and Vod contents on
-													mobile app.</li>
-												<li>Implemented Settings page for allowing users to control different
-													player aspects such as Auto play of trailer, watch quality, download
-													quality etc.</li>
-												<li>Managed whole IPL with practically single handedly</li>
-											</ul>
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Android</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">ExoPlayer</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Firebase</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Crashylitcs</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Release Engineering</span>
-												</li>
-												<!-- <li class="list-inline-item"><span class="badge bg-secondary badge-pill">PostgresSQL</span></li> -->
-											</ul>
-										</div>
-										<!--//resume-timeline-item-desc-->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Nitin Mukesh Tiwari. All rights reserved.</p>
+    </div>
+  </footer>
 
-									</article>
-
-									<article class="resume-timeline-item position-relative pb-5">
-
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Software
-													Developer</h3>
-												<!-- <div class="resume-company-name ms-auto">SAP Labs</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">SAP Labs</div>
-											<div class="resume-position-time">2017 - 2020</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<p>After graduating from M.S. in Computer science from Iowa state university, I got opportunity to work for SAP and developed the flagship Mobile SDK for writing Android applications
-												using SAP based ERP solution
-											</p>
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Achievements
-											</h4>
-											<ul>
-												<li>I worked on 0 to 1 project for developing
-													<span><a
-															href="https://experience.sap.com/fiori-design-android/explore/">Fiori
-															Android SDK.</a>
-													</span>
-												</li>
-												<li>Developed a major chunk of UI Toolkit for the SDK and produced complex UI components</li>
-												<li>Using ML Kit, developed component for performing OCR analysis on generic card tools. Using this OCR component, app developers could write code for auto reeading the visitor card, debit & credit cards, memebership card etc.</li>
-											</ul>
-											
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Android</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Renderscript</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">XML</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Camera</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">ML Kit</span></li>
-												<!-- <li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">MySQL</span></li> -->
-											</ul>
-										</div>
-										<!--//resume-timeline-item-desc-->
-
-									</article>
-									<!--//resume-timeline-item-->
-
-									<article class="resume-timeline-item position-relative pb-5">
-
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Software Engineer Intern</h3>
-												<!-- <div class="resume-company-name ms-auto">Workiva Inc, Ames</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">Workiva Inc, Ames, Iowa</div>
-											<div class="resume-position-time">Jan 2017 - May 2017</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<!-- <h4 class="resume-timeline-item-desc-heading font-weight-bold">Responsibilities -->
-											<!-- </h4> -->
-											<ul>
-												
-												<li>At Workiva, I helped develop microservices for cloud based solutions to manage and generate XBRL and iXBRL documents from tagged informal documents. 
-
-												</li>
-												<li>My job responsibilities included implementing the XBRL report generation logic, implementing compile time weaving of aspectJ into the microservices, improving the performance and liveness of the service and writing test code.
-												</li>												
-											</ul>
-										
-											<!-- <h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Java</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Aspect J</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Gradle</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Require.js</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">HTML/SASS</span></li>
-											</ul> -->
-										</div>
-										<!--//resume-timeline-item-desc-->
-
-									</article>
-									<!--//resume-timeline-item-->
-
-
-									<article class="resume-timeline-item position-relative pb-5">
-
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Research Intern</h3>
-												<!-- <div class="resume-company-name ms-auto">Workiva Inc, Ames</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">Huawei Technologies, Santa Clara, CA</div>
-											<div class="resume-position-time">May 2016 - Aug 2016</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<!-- <h4 class="resume-timeline-item-desc-heading font-weight-bold">Responsibilities -->
-											<!-- </h4> -->
-											<ul>
-												
-												<li>Developed & implemented compiler assisted task merge support for programming communication equipment. 
-
-												</li>
-												<li>Developed a DSL of a Task Orchestration Language, a Huawei proprietary programming language for wireless devices, achieving up to 35% better performance by minimizing the inter processor memory transfer.
-												</li>																								
-											</ul>
-										
-											<!-- <h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Java</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Aspect J</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Gradle</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Require.js</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">HTML/SASS</span></li>
-											</ul> -->
-										</div>
-										<!--//resume-timeline-item-desc-->
-
-									</article>
-									<!--//resume-timeline-item-->
-
-									<article class="resume-timeline-item position-relative">
-
-										<div class="resume-timeline-item-header mb-2">
-											<div class="d-flex flex-column flex-md-row">
-												<h3 class="resume-position-title font-weight-bold mb-1">Software Engineer</h3>
-												<!-- <div class="resume-company-name ms-auto">Workiva Inc, Ames</div> -->
-											</div>
-											<!--//row-->
-											<div class="resume-company-name ms-auto">Samsung Research, Noida</div>
-											<div class="resume-position-time">2012 - 2014</div>
-										</div>
-										<!--//resume-timeline-item-header-->
-										<div class="resume-timeline-item-desc">
-											<p>I started my career with Samsung Research and worked in telecommunication protocols for Android and low end devices.
-												Got opportunities to contriubute on 2G/3G, Calls/Data and Intetl and BroadCom chipsets.
-											</p>
-
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Achievements
-											</h4>
-											<ul>
-												
-
-												<li>I worked on 0 to 1 project for developing
-													Reduced network resource usage abuse by 400% by implementing resource tracker for Samsung Mobile.
-												</li>
-												<li>Enabled in house testing of multiple field test scenarios, lowering significant efforts and cost</li>
-												<li>Implemented Push to Talk service and lead the delivery of the project by leading the testing and verification process on AT&T</li>
-											</ul>
-										
-											<h4 class="resume-timeline-item-desc-heading font-weight-bold">Technologies
-												used:</h4>
-											<ul class="list-inline">
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">C</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">2G/3G protocol specs</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Intel and Broadcom chipset APIs</span></li>
-												<!-- <li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">Require.js</span></li>
-												<li class="list-inline-item"><span
-														class="badge bg-secondary badge-pill">HTML/SASS</span></li> -->
-											</ul>
-										</div>
-										<!--//resume-timeline-item-desc-->
-
-									</article>
-								
-
-
-								</div>
-								<!--//resume-timeline-->
-
-
-
-
-
-
-							</div>
-						</section>
-						<!--//experience-section-->
-					</div>
-					<div class="col-lg-3">
-						<section class="resume-section skills-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Skills &amp;
-								Tools</h2>
-							<div class="resume-section-content">
-								<div class="resume-skill-item">
-									<h4 class="resume-skills-cat font-weight-bold">Frontend</h4>
-									<ul class="list-unstyled mb-4">
-										<li class="mb-2">
-											<div class="resume-skill-name">Android</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 98%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-
-										<!-- <li class="mb-2">
-								            <div class="resume-skill-name">React</div>
-									        <div class="progress resume-progress">
-											    <div class="progress-bar theme-progress-bar-dark" role="progressbar" style="width: 94%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-											</div>
-								        </li> -->
-										<li class="mb-2">
-											<div class="resume-skill-name">JavaScript</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 75%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-										<li class="mb-2">
-											<div class="resume-skill-name">Angular</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 80%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-
-										<li class="mb-2">
-											<div class="resume-skill-name">Node.js</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 70%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-										<li class="mb-2">
-											<div class="resume-skill-name">HTML/CSS</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 70%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-									</ul>
-								</div>
-								<!--//resume-skill-item-->
-
-								<div class="resume-skill-item">
-									<h4 class="resume-skills-cat font-weight-bold">Backend/Core</h4>
-									<ul class="list-unstyled">
-										<li class="mb-2">
-											<div class="resume-skill-name">Ktor/Kotlin</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 95%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-										<li class="mb-2">
-											<div class="resume-skill-name">C/C++</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 70%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-										<li class="mb-2">
-											<div class="resume-skill-name">Java</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 95%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-										<li class="mb-2">
-											<div class="resume-skill-name">AWS</div>
-											<div class="progress resume-progress">
-												<div class="progress-bar theme-progress-bar-dark" role="progressbar"
-													style="width: 82%" aria-valuenow="25" aria-valuemin="0"
-													aria-valuemax="100"></div>
-											</div>
-										</li>
-									</ul>
-								</div>
-								<!--//resume-skill-item-->
-
-								<!-- <div class="resume-skill-item">
-									<h4 class="resume-skills-cat font-weight-bold">Others</h4>
-									<ul class="list-inline">
-										<li class="list-inline-item"><span
-												class="badge badge-light badge-pill">Expreess</span></li>
-										<li class="list-inline-item"><span class="badge badge-light badge-pill">Code
-												Review</span></li>
-										<li class="list-inline-item"><span
-												class="badge badge-light badge-pill">Git</span></li>
-										<li class="list-inline-item"><span class="badge badge-light badge-pill">Unit
-												Testing</span></li>
-										<li class="list-inline-item"><span class="badge badge-light">Wireframing</span>
-										</li>
-										<li class="list-inline-item"><span class="badge badge-light">Sketch</span></li>
-										<li class="list-inline-item"><span class="badge badge-light">Balsamiq</span>
-										</li>
-										<li class="list-inline-item"><span class="badge badge-light">WordPress</span>
-										</li>
-										<li class="list-inline-item"><span class="badge badge-light">Shopify</span></li>
-									</ul>
-								</div> -->
-								<!--//resume-skill-item-->
-							</div>
-							<!--resume-section-content-->
-						</section>
-						<!--//skills-section-->
-						<section class="resume-section education-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Education</h2>
-							<div class="resume-section-content">
-								<ul class="list-unstyled">
-									<li class="mb-2">
-										<div class="resume-degree font-weight-bold">MSc in Computer Science</div>
-										<div class="resume-degree-org">Iowa State University</div>
-										<div class="resume-degree-time">2014 - 2017</div>
-									</li>
-									<li>
-										<div class="resume-degree font-weight-bold">B.Tech Information Tech</div>
-										<div class="resume-degree-org">NIT Srinagar</div>
-										<div class="resume-degree-time">2008 - 2012</div>
-									</li>
-								</ul>
-							</div>
-						</section>
-						<!--//education-section-->
-						<section class="resume-section reference-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Awards</h2>
-							<div class="resume-section-content">
-								<ul class="list-unstyled resume-awards-list">
-									<li class="mb-2 ps-4 position-relative">
-										<i class="resume-award-icon fas fa-trophy position-absolute"
-											data-fa-transform="shrink-2"></i>
-										<div class="resume-award-name">Distinguished Poster</div>
-										<div class="resume-award-name">ICSE 2016</div>
-										<div class="resume-award-desc">
-											<a href="https://2016.icse.cs.txstate.edu/program/awards">
-												Candoia: A Platform and Ecosystem for Mining
-												Software Repositories Tools
-											</a></div>
-									</li>
-									<li class="mb-0 ps-4 position-relative">
-										<i class="resume-award-icon fas fa-trophy position-absolute"
-											data-fa-transform="shrink-2"></i>
-										<div class="resume-award-name">Best Poster</div>
-										<div class="resume-award-name">Huawei Tech. 2016</div>
-										<div class="resume-award-desc">Awarded with “Best Poster Award” from Huawei for presenting the Task Merge Programming support.</div>
-									</li>
-								</ul>
-							</div>
-						</section>
-						<!--//interests-section-->
-						<section class="resume-section language-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Research</h2>
-							<div class="resume-section-content">
-								<ul class="list-unstyled resume-lang-list">
-									<li class="mb-2 ps-4 position-relative">
-										<i class="resume-award-icon fas fa-graduation-cap position-absolute"
-											data-fa-transform="shrink-2"></i>
-										
-										<div class="resume-award-name">MSR'17: Candoia Paper</div>
-										<!-- <div class="resume-award-name">ICSE 2016</div> -->
-										<div class="resume-award-desc">
-											<a href="https://dl.acm.org/doi/10.1109/MSR.2017.56">
-												Candoia: a platform for building and sharing mining software repositories tools as apps
-											</a>
-										</div>
-									</li>
-									<li class="mb-2 ps-4 position-relative">
-										<i class="resume-award-icon fas fa-graduation-cap position-absolute"
-											data-fa-transform="shrink-2"></i>
-										
-										<div class="resume-award-name">ICSE'16: Candoia Paper</div>
-										<!-- <div class="resume-award-name">ICSE 2016</div> -->
-										<div class="resume-award-desc">
-											<a href="https://dl.acm.org/doi/10.1145/2889160.2892662">
-												Candoia: a platform and ecosystem for mining software repositories tools
-											</a>
-										</div>
-									</li>
-								</ul>
-							</div>
-						</section>
-						
-						
-						<section class="resume-section education-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Teaching</h2>
-							<div class="resume-section-content">
-								<ul class="list-unstyled">
-									<li class="mb-2">
-										<div class="resume-award-name font-weight-bold">
-											Concurrent Programming in Practice											
-										</div>
-										<div class="resume-degree-org">
-											<span><a href="https://catalog.iastate.edu/azcourses/com_s/#">COMS 430, 4th year course</a></span></div>
-										<div class="resume-award-desc">Teaching assitant at ISU</div>
-									</li>
-									<li class="mb-2">
-										<div class="resume-award-name font-weight-bold">
-											Principle of programming languages											
-										</div>
-										<div class="resume-degree-org">
-											<span>
-												<a href="https://catalog.iastate.edu/azcourses/com_s/#">
-													COMS 342, 3rd year course
-												</a>
-											</span>	
-										</div>
-										<div class="resume-award-desc">Teaching assitant at ISU</div>
-									</li>
-								</ul>
-							</div>
-						</section>
-
-						<!--//language-section-->
-						<!-- <section class="resume-section interests-section mb-5">
-							<h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Internships</h2>
-							<div class="resume-section-content">
-								<ul class="list-unstyled">
-									<li class="mb-1">Climbing</li>
-									<li class="mb-1">Snowboarding</li>
-									<li class="mb-1">Cooking</li>
-								</ul>
-							</div>
-						</section> -->
-						<!--//interests-section-->
-
-					</div>
-				</div>
-				<!--//row-->
-			</div>
-			<!--//resume-body-->
-
-
-		</div>
-	</article>
-
-
-	<footer class="footer text-center pt-2 pb-5">
-		<!--/* This template is free as long as you keep the footer attribution link. If you'd like to use the template without the attribution link, you can buy the commercial license via our website: themes.3rdwavemedia.com Thank you for your support. :) */-->
-		<small class="copyright">Designed with <i class="fas fa-heart"></i> by <a href="http://themes.3rdwavemedia.com"
-				target="_blank">Xiaoying Riley</a> for developers</small>
-	</footer>
-
-
-
+  <script src="data/profile.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
-
 </html>
