@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMIC Uruguay | Herramientas de modelación del agua</title>
+  <meta name="description" content="Herramientas de GMIC Uruguay para la gestión de cantidad y calidad de agua." />
+  <meta name="theme-color" content="#0f4c5c" />
+
+  <!-- Favicon -->
+  
+  <link rel="icon"  href="images/logo-wm-02.png?v=2" sizes="162x162"  type="image/png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GMIC Uruguay" />
+  <meta property="og:description" content="Modelos, instituciones, aplicaciones y mapas para la gestión del agua en Uruguay." />
+  <meta property="og:type" content="website" />
+
+  <!-- Leaflet -->
+  <link rel="preconnect" href="https://unpkg.com">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --brand: #0f4c5c;
+      --brand-2: #2c7da0;
+      --line: #dbe4ea;
+      --accent: #eaf4f4;
+      --shadow: 0 8px 24px rgba(15, 76, 92, 0.08);
+      --radius: 16px;
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    a { color: var(--brand-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--maxw));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--brand), #174f6b);
+      color: white;
+      padding: 1rem 0 3rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      max-width: 720px;
+    }
+
+    .site-logo {
+      width: clamp(170px, 14vw, 240px);
+      height: clamp(170px, 14vw, 240px);
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+      padding: 0.2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-text strong {
+      color: white;
+      font-size: 1rem;
+    }
+
+    .brand-text span {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.92rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding-top: 1rem;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      color: white;
+      padding-right: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+      max-width: 62ch;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--brand);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .stats {
+      padding: 1.25rem;
+      color: var(--text);
+    }
+
+    .stats h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      background: var(--accent);
+      border-radius: 14px;
+      padding: 0.9rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--brand);
+    }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.75rem;
+    }
+
+    .section-head p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      padding: 1.2rem;
+    }
+
+    #map {
+      width: 100%;
+      height: 520px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: white;
+      font: inherit;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .catalogue-table th,
+    .catalogue-table td {
+      padding: 0.55rem 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .catalogue-table td:nth-child(2) {
+      min-width: 260px;
+    }
+
+    th {
+      background: #f0f6f8;
+      color: var(--brand);
+      font-size: 0.9rem;
+    }
+
+    tr:hover td {
+      background: #fafdfd;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--brand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0 0.3rem 0.3rem 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.1rem;
+      padding: 0.22rem 0.45rem;
+      border-radius: 8px;
+      background: #e8f2ff;
+      color: #164a7a;
+      font-weight: 800;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .resource-list li {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .resource-list a {
+      font-weight: 650;
+    }
+
+    .resource-authors {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .resource-type {
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .institution-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .institution-list a,
+    .institution-list span {
+      font-weight: 650;
+    }
+
+    .institution-separator {
+      color: var(--muted);
+    }
+
+    .metadata-button {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--brand);
+      border-radius: 8px;
+      padding: 0.4rem 0.55rem;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .metadata-button:hover {
+      background: var(--accent);
+    }
+
+    .popup-resources {
+      margin-top: 0.45rem;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+      z-index: 1000;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .metadata-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100%);
+      height: 100vh;
+      background: white;
+      border-left: 1px solid var(--line);
+      box-shadow: -16px 0 34px rgba(31, 41, 55, 0.16);
+      transform: translateX(100%);
+      transition: transform 180ms ease;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metadata-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+    }
+
+    .drawer-close {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .drawer-body {
+      padding: 1rem;
+      overflow: auto;
+    }
+
+    .drawer-note {
+      color: var(--muted);
+      margin: 0.35rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    .map-legend {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 0.65rem 0.75rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    .legend-swatch {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 4px;
+      border: 1px solid rgba(31, 41, 55, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .keyword-chip {
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--brand);
+      padding: 0.25rem 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .node-diagram {
+      width: 100%;
+      min-height: 560px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .node-diagram text {
+      font-family: inherit;
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .node-diagram .link {
+      stroke: #9db7c3;
+      stroke-width: 1.2;
+      opacity: 0.55;
+    }
+
+    .node-diagram .link.dimmed,
+    .node-diagram .node.dimmed,
+    .node-diagram .node-label.dimmed {
+      opacity: 0.12;
+    }
+
+    .node-diagram .link.highlighted {
+      stroke: #0f4c5c;
+      stroke-width: 2.6;
+      opacity: 0.9;
+    }
+
+    .node-diagram .node {
+      cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+
+    .node-diagram .node.highlighted {
+      stroke: #111827;
+      stroke-width: 3;
+    }
+
+    .node-diagram .node-label {
+      transition: opacity 140ms ease;
+    }
+
+    .node-diagram .catchment-node {
+      fill: #0f4c5c;
+    }
+
+    .node-diagram .keyword-node {
+      fill: #f28e2b;
+    }
+
+    .network-detail {
+      margin-top: 0.85rem;
+      color: var(--muted);
+    }
+
+    .network-detail strong {
+      color: var(--text);
+    }
+
+    .histogram {
+      width: 100%;
+      min-height: 300px;
+      margin-top: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .histogram text {
+      font-family: inherit;
+      font-size: 12px;
+      fill: var(--text);
+    }
+
+    .histogram .bar {
+      fill: #2c7da0;
+    }
+
+    .site-banner {
+      padding: 0;
+    }
+
+    .site-banner img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .models-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .model-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .model-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-text {
+      max-width: 88ch;
+    }
+
+    .about-text h3 {
+      margin-top: 0;
+      color: var(--brand);
+    }
+
+    .slide-toggle {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--brand);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .slide-toggle:hover {
+      background: var(--accent);
+    }
+
+    .timeline-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 220ms ease, opacity 180ms ease;
+    }
+
+    .timeline-panel.open {
+      max-height: 1600px;
+      opacity: 1;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .empty-message {
+      color: var(--muted);
+      padding: 1rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy { padding-right: 0; }
+      #map { height: 400px; }
+
+      .site-logo {
+        width: 132px;
+        height: 132px;
+      }
+
+      nav {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="images/logo-wm-02.png" alt="GMIC logo" class="site-logo">
+          <div class="brand-text">
+            <strong>GMIC Uruguay</strong>
+            <span>Desarrollamos herramientas de modelación hidrológica para el apoyo a la toma de decisiones en Uruguay</span>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">Acerca de</a>
+          <a href="#models">Modelos</a>
+          <a href="#map-section">Mapa</a>
+          <a href="#team">Instituciones</a>
+          <a href="#contact">Contacto</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>GMIC: Grupo de Modelación Integrada de Cuencas</h1>
+          <p>
+            GMIC es un espacio de colaboración interinstitucional que desarrolla y aplica modelos para analizar la cantidad y calidad del agua, apoyar la planificación y evaluar escenarios de gestión en cuencas hidrográficas del Uruguay.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#models">Explorar modelos</a>
+            <a class="btn btn-secondary" href="#map-section">Abrir mapa</a>
+          </div>
+        </div>
+
+        <div class="hero-card stats">
+          <h2>Resumen</h2>
+          <div class="stat-grid">
+            <div class="stat"><strong id="statModels">0</strong><span>Modelos</span></div>
+            <div class="stat"><strong id="statInstitutions">0</strong><span>Instituciones</span></div>
+            <div class="stat"><strong id="statThemes">0</strong><span>Temas</span></div>
+            <div class="stat"><strong id="statAcademicWorks">0</strong><span>Trabajos académicos</span></div>
+            <div class="stat"><strong id="statTheses">0</strong><span>Tesis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Acerca de GMIC</h2>
+          </div>
+        </div>
+
+        <button class="slide-toggle" id="timelineToggle" type="button" aria-expanded="false" aria-controls="timelinePanel">
+          Ver l&iacute;nea de tiempo
+        </button>
+
+        <div class="about-text timeline-panel" id="timelinePanel">
+          <h3>L&iacute;nea de tiempo del grupo de modelaci&oacute;n de cuencas (GMIC)</h3>
+          <p>
+            <strong>2015</strong><br>
+            El antecedente principal del grupo fue el proyecto FPTA 341, &ldquo;Contribuci&oacute;n del IRI a la gesti&oacute;n de riesgos asociados al clima en el sector agropecuario del Cono Sur&rdquo;, liderado por Walter Baethgen (Columbia University). En este marco se desarroll&oacute; una experiencia de modelado participativo (PM) con un enfoque innovador, donde los actores involucrados eran modeladores hidrol&oacute;gicos activos, mientras que el rol de los expertos se centr&oacute; en la facilitaci&oacute;n y el desarrollo de capacidades.
+          </p>
+          <p>
+            Se llev&oacute; a cabo el taller &ldquo;Necesidades de Investigaci&oacute;n en Recursos H&iacute;dricos&rdquo; participaron las instituciones que intervienen en la gesti&oacute;n del agua.
+          </p>
+          <p>
+            Esta etapa permiti&oacute; identificar desaf&iacute;os clave y avanzar en el trabajo sobre una cuenca piloto, promoviendo la modelaci&oacute;n conjunta entre actores de diversas instituciones. El proceso fue liderado por Walter Baethgen, Flora Mer y Willem Vervoort (Universidad de Sydney).
+          </p>
+          <p>
+            <strong>2021</strong><br>
+            El trabajo iniciado en este proyecto se continu&oacute; y fortaleci&oacute; en el proyecto INIA FPTA 358, &ldquo;Fortalecimiento de la red de investigaci&oacute;n de INIA en el manejo sostenible del agua en agricultura y forestaci&oacute;n&rdquo;.  En esta etapa se consolid&oacute; el uso de modelos hidrol&oacute;gicos, el desarrollo de herramientas aplicadas y el trabajo interdisciplinario que hoy caracteriza al grupo GMIC.
+          </p>
+          <p>
+            <strong>Actualidad: contin&uacute;a la colaboraci&oacute;n</strong><br>
+            Si bien la web y algunos recursos asociados no se encuentran en actualizaci&oacute;n continua, el trabajo de modelaci&oacute;n se ha expandido a nuevas cuencas y l&iacute;neas de investigaci&oacute;n. El grupo mantiene instancias peri&oacute;dicas de encuentro para el intercambio de experiencias, resultados y desaf&iacute;os.
+          </p>
+          <p>
+            Como resultado de este proceso, se han generado materiales de capacitaci&oacute;n y herramientas de acceso abierto vinculadas al uso del modelo SWAT en Uruguay, particularmente en la subcuenca Santa Luc&iacute;a.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Highlights del grupo</h3>
+            <ul>
+              <li>Aplicaci&oacute;n de modelos hidrol&oacute;gicos (SWAT) a escala de cuenca en Uruguay</li>
+              <li>Integraci&oacute;n de datos de monitoreo, informaci&oacute;n satelital y modelaci&oacute;n</li>
+              <li>Evaluaci&oacute;n de impactos del cambio de uso del suelo y la variabilidad clim&aacute;tica</li>
+              <li>Desarrollo de escenarios para apoyar la toma de decisiones</li>
+              <li>Trabajo interdisciplinario entre academia, instituciones p&uacute;blicas y sector productivo</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Cursos y capacitaci&oacute;n</h3>
+            <ul>
+              <li>Instancias de formaci&oacute;n en modelaci&oacute;n hidrol&oacute;gica coordinadas por Willem Vervoort</li>
+              <li>Fortalecimiento de capacidades t&eacute;cnicas en Uruguay</li>
+              <li>Promoci&oacute;n del uso de herramientas de modelaci&oacute;n para la gesti&oacute;n sostenible del agua a escala de cuenca</li>
+              <li>Material de cursos disponible en <a href="https://osf.io/uqb5j/" target="_blank" rel="noopener">OSF</a></li>
+              <li>Pr&oacute;ximos cursos: estate atento!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Modelos desarrollados</h2>
+            <p>Filtra por nombre, tema o modelo SWAT. Usa metadatos para ver publicaciones, informes y proyectos asociados.</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Buscar modelo, tema o modelo SWAT..." />
+          <select id="themeFilter">
+            <option value="">Todos los temas</option>
+          </select>
+        </div>
+
+        <div class="card" style="overflow:auto; padding: 0;">
+          <table class="catalogue-table">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Temas</th>
+                <th>Escala</th>
+                <th>Modelo SWAT</th>
+                <th>N. productos</th>
+                <th>Metadatos</th>
+                <th>A la fecha</th>
+              </tr>
+            </thead>
+            <tbody id="modelsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="models-grid" id="modelCards"></div>
+      </div>
+    </section>
+
+    <section id="map-section">
+      <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Mapa</h2>
+              <p>Explora cuencas modeladas y su informaci&oacute;n asociada.</p>
+            </div>
+          </div>
+        <div class="card">
+          <div id="map"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="active-projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Proyectos activos</h2>
+          </div>
+        </div>
+        <div id="activeProjectsList"></div>
+      </div>
+    </section>
+
+    <section id="keywords-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Investigaci&oacute;n</h2>
+            <p>Cuencas y temas de estudio. Seleccione un nodo para resaltar sus conexiones.</p>
+          </div>
+        </div>
+        <div class="card">
+          <svg class="node-diagram" id="keywordNetwork" role="img" aria-label="Red de cuencas y palabras clave"></svg>
+          <p class="network-detail" id="keywordNetworkDetail">Selecciona una cuenca o una palabra clave para ver sus conexiones.</p>
+          <h3>Publicaciones y productos por a&ntilde;o</h3>
+          <p class="drawer-note"></p>
+          <svg class="histogram" id="publicationHistogram" role="img" aria-label="Histograma de publicaciones y productos por año"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Instituciones colaboradoras</h2>
+            <p>
+              GMIC reúne instituciones académicas, organismos públicos y actores del territorio con el objetivo de fortalecer la gestión sostenible de los recursos hídricos mediante el uso de modelos hidrológicos a escala de cuenca y el trabajo interdisciplinario.
+            </p>
+          </div>
+        </div>
+        <div class="card" id="teamBlock">
+          <p><strong>Instituciones:</strong></p>
+          <div class="institution-list" id="institutionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contacto</h2>
+            <p>Participantes GMIC & Eliana Nervi(<a href="mailto:eliana.nervifaggiani@sydney.edu.au">eliana.nervifaggiani@sydney.edu.au</a>) | coordinación (FPTA 358, Universidad de Sydney)</p>
+          </div>
+        </div>
+        <div class="card">
+          <p>GitHub: <a href="https://github.com/enervifa/proyectoINIA-IRI-USYD" target="_blank" rel="noopener">Repositorio</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="site-banner" aria-label="Banner GMIC">
+    <img src="images/gmic-banner.png" alt="Grupo de Modelación Integrada de Cuencas sobre imagen aérea de una cuenca">
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>GMIC Uruguay · Sitio estático mantenido con HTML, JSON y archivos GeoJSON. Desarrollo asistido con GPT-5.4.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="metadataBackdrop" hidden></div>
+  <aside class="metadata-drawer" id="metadataDrawer" aria-hidden="true" aria-labelledby="metadataTitle">
+    <div class="drawer-head">
+      <div>
+        <h3 id="metadataTitle">Metadatos</h3>
+        <p class="drawer-note" id="metadataSubtitle"></p>
+      </div>
+      <button class="drawer-close" id="metadataClose" type="button" aria-label="Cerrar metadatos">x</button>
+    </div>
+    <div class="drawer-body" id="metadataBody"></div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  
+  <script>
+    const DATA_URL = "data/models.json";
+    const RESOURCES_URL = "data/resources.json";
+    const INSTITUTIONS_URL = "data/institutions.json";
+    const KEYWORDS_URL = "data/keywords.json";
+
+    // Source-of-truth (Excel) CSVs. If present, the site prefers these and falls back to JSON.
+    const DATA_CSV_URL = "data/source/models.csv";
+    const RESOURCES_CSV_URL = "data/source/resources.csv";
+    const INSTITUTIONS_CSV_URL = "data/source/institutions.csv";
+    const KEYWORDS_CSV_URL = "data/source/keywords.csv";
+    const PROJECTS_URL = "data/projects.csv";
+    const URUGUAY_VIEW = {
+      center: [-32.8, -56.0],
+      zoom: 7,
+      bounds: [[-35.2, -58.6], [-29.7, -52.8]]
+    };
+
+    let allData = [];
+    let allResources = [];
+    let allInstitutions = [];
+    let allKeywords = [];
+    let allProjects = [];
+    let map;
+    let markersLayer;
+    let geojsonLayerGroup;
+
+    function toNumber(value) {
+      const n = Number(String(value ?? "").trim());
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function toBool(value, defaultValue = true) {
+      if (value == null) return defaultValue;
+      const s = String(value).trim().toLowerCase();
+      if (["1", "true", "si", "sí", "yes", "y"].includes(s)) return true;
+      if (["0", "false", "no", "n"].includes(s)) return false;
+      return defaultValue;
+    }
+
+    function splitList(value) {
+      const s = String(value ?? "").trim();
+      if (!s) return [];
+      return s
+        .replaceAll("|", ";")
+        .split(/[;,]/)
+        .map(v => v.trim())
+        .filter(Boolean);
+    }
+
+    async function loadJsonOrThrow(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`No se pudo cargar ${url} (HTTP ${response.status})`);
+      return await response.json();
+    }
+
+    async function loadCsvOrNull(url) {
+      const response = await fetch(url);
+      if (!response.ok) return null;
+      const text = await response.text();
+      return parseCsv(text);
+    }
+
+    function pickRow(row, ...keys) {
+      for (const key of keys) {
+        if (row[key] != null && String(row[key]).trim() !== "") return row[key];
+      }
+      return "";
+    }
+
+    function modelFromRow(row) {
+      const id = toNumber(pickRow(row, "id"));
+      const name = String(pickRow(row, "name", "nombre")).trim();
+      if (!name) return null;
+
+      const themes = String(pickRow(row, "themes", "temas")).trim();
+      const mapLink = String(pickRow(row, "map_link", "enlace_mapa")).trim();
+      const tableOrder = toNumber(pickRow(row, "table_order", "orden_tabla"));
+
+      return {
+        id: id ?? null,
+        name,
+        themes,
+        type: String(pickRow(row, "type", "tipo")).trim(),
+        scale: String(pickRow(row, "scale", "escala")).trim(),
+        status: String(pickRow(row, "status", "estado")).trim(),
+        description: String(pickRow(row, "description", "descripcion")).trim(),
+        website: String(pickRow(row, "website", "sitio_web")).trim(),
+        latitude: toNumber(pickRow(row, "latitude", "latitud")),
+        longitude: toNumber(pickRow(row, "longitude", "longitud")),
+        location: String(pickRow(row, "location", "ubicacion")).trim(),
+        keywords: splitList(pickRow(row, "keywords", "palabras_clave")),
+        map_link: mapLink,
+        table_order: tableOrder ?? 0,
+        table_name: String(pickRow(row, "table_name", "nombre_tabla", "name", "nombre")).trim(),
+        table_scale: String(pickRow(row, "table_scale", "escala_tabla", "scale", "escala")).trim(),
+        swat_model: String(pickRow(row, "swat_model", "modelo_swat")).trim(),
+        active_to_date: String(pickRow(row, "active_to_date", "activo_a_la_fecha")).trim(),
+        show_in_catalogue: toBool(pickRow(row, "show_in_catalogue", "mostrar_en_catalogo"), true)
+      };
+    }
+
+    async function loadData() {
+      const rows = await loadCsvOrNull(DATA_CSV_URL);
+      if (rows) {
+        const models = rows.map(modelFromRow).filter(Boolean);
+        return models;
+      }
+      return await loadJsonOrThrow(DATA_URL);
+    }
+
+    async function loadResources() {
+      const rows = await loadCsvOrNull(RESOURCES_CSV_URL);
+      if (rows) {
+        const grouped = new Map();
+        rows.forEach(row => {
+          const modelId = toNumber(pickRow(row, "model_id"));
+          const catchment = String(pickRow(row, "catchment", "cuenca")).trim();
+          const key = Number.isFinite(modelId) ? `id:${modelId}` : `name:${normalizeKey(catchment)}`;
+          const entry = grouped.get(key) || { model_id: modelId ?? null, catchment, items: [] };
+          const title = String(pickRow(row, "title", "titulo")).trim();
+          if (title) {
+            const year = toNumber(pickRow(row, "year", "anio"));
+            entry.items.push({
+              type: String(pickRow(row, "type", "tipo")).trim(),
+              title,
+              url: String(pickRow(row, "url")).trim(),
+              authors: String(pickRow(row, "authors", "autores")).trim() || undefined,
+              year: year ?? undefined
+            });
+          }
+          grouped.set(key, entry);
+        });
+        return [...grouped.values()];
+      }
+      return await loadJsonOrThrow(RESOURCES_URL);
+    }
+
+    async function loadInstitutions() {
+      const rows = await loadCsvOrNull(INSTITUTIONS_CSV_URL);
+      if (rows) {
+        return rows
+          .map(row => ({
+            name: String(pickRow(row, "name", "nombre")).trim(),
+            url: String(pickRow(row, "url")).trim()
+          }))
+          .filter(item => item.name);
+      }
+      return await loadJsonOrThrow(INSTITUTIONS_URL);
+    }
+
+    async function loadKeywords() {
+      const rows = await loadCsvOrNull(KEYWORDS_CSV_URL);
+      if (rows) {
+        return rows
+          .map(row => ({
+            model_id: toNumber(pickRow(row, "model_id")),
+            catchment: String(pickRow(row, "catchment", "cuenca")).trim(),
+            keywords: splitList(pickRow(row, "keywords", "palabras_clave"))
+          }));
+      }
+      return await loadJsonOrThrow(KEYWORDS_URL);
+    }
+
+    async function loadProjectsCsv() {
+      // Avoid browser caching during local development; projects change often.
+      const cacheBust = `v=${Date.now()}`;
+      const url = PROJECTS_URL.includes("?") ? `${PROJECTS_URL}&${cacheBust}` : `${PROJECTS_URL}?${cacheBust}`;
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`No se pudo cargar ${PROJECTS_URL} (HTTP ${response.status})`);
+      }
+      const text = await response.text();
+      return parseCsv(text);
+    }
+
+    function parseCsv(text) {
+      const input = String(text || "").replace(/^\uFEFF/, "");
+      const lines = input.split(/\r?\n/).filter(l => l.trim() !== "");
+      if (!lines.length) return [];
+
+      const headerLine = lines[0];
+      const delimiter = headerLine.includes(";") && !headerLine.includes(",") ? ";" : ",";
+
+      const parseLine = (line) => {
+        const out = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === "\"") {
+            if (inQuotes && line[i + 1] === "\"") {
+              current += "\"";
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+            continue;
+          }
+          if (!inQuotes && ch === delimiter) {
+            out.push(current);
+            current = "";
+            continue;
+          }
+          current += ch;
+        }
+        out.push(current);
+        return out.map(v => v.trim());
+      };
+
+      const headers = parseLine(lines[0]).map(h => h.trim());
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        const row = {};
+        headers.forEach((h, idx) => row[h] = cols[idx] ?? "");
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function normalizeKey(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function attachResources(models, resources) {
+      const byId = new Map(resources.map(entry => [Number(entry.model_id), entry]));
+      const byName = new Map(resources.map(entry => [normalizeKey(entry.catchment), entry]));
+
+      return models.map(model => {
+        const entry = byId.get(Number(model.id)) || byName.get(normalizeKey(model.name)) || {};
+        const items = safeArray(entry.items);
+        return {
+          ...model,
+          resources: items,
+          project_count: items.length
+        };
+      });
+    }
+
+    function attachKeywords(models, keywords) {
+      const byId = new Map(keywords.map(entry => [Number(entry.model_id), entry]));
+      const byName = new Map(keywords.map(entry => [normalizeKey(entry.catchment), entry]));
+
+      return models.map(model => {
+        const entry = byId.get(Number(model.id)) || byName.get(normalizeKey(model.name)) || {};
+        return {
+          ...model,
+          node_keywords: safeArray(entry.keywords)
+        };
+      });
+    }
+
+    function attachActiveProjects(models, projects) {
+      const groupedById = new Map();
+      const groupedByName = new Map();
+
+      const pick = (row, ...keys) => {
+        for (const key of keys) {
+          if (row[key] != null && String(row[key]).trim() !== "") return row[key];
+        }
+        return "";
+      };
+
+      const splitMulti = (value) => {
+        const s = String(value || "").trim();
+        if (!s) return [];
+        return s
+          .replaceAll("|", ";")
+          .split(/[;,]/)
+          .map(v => v.trim())
+          .filter(Boolean);
+      };
+
+      const projectKey = (project) => {
+        const pid = String(project.project_id || "").trim();
+        if (pid) return `id:${normalizeKey(pid)}`;
+        const url = String(project.url || "").trim();
+        if (url) return `url:${url.toLowerCase()}`;
+
+        const title = normalizeKey(project.title || "");
+        const year = String(project.year || "").trim();
+        const abstract = normalizeKey(project.abstract || "");
+
+        // Many rows may use generic titles like "Proyecto Innovagro". If we only
+        // group by title, different projects collapse into one card. Include
+        // year/abstract when URL/ID are missing so catchments aggregate correctly
+        // without merging unrelated projects.
+        const parts = [`title:${title || "proyecto"}`];
+        if (year) parts.push(`year:${year}`);
+        if (abstract) parts.push(`abs:${abstract.slice(0, 80)}`);
+        return parts.join("|");
+      };
+
+      projects.forEach(row => {
+        const rawModelIds = splitMulti(pick(row, "model_id", "id_modelo", "model_ids", "ids_modelo"));
+        const modelIds = rawModelIds
+          .map(v => Number(v))
+          .filter(n => Number.isFinite(n));
+
+        const catchmentNames = splitMulti(pick(row, "cuenca", "catchment", "cuencas", "catchments", "modelo", "nombre", "model"));
+        const project = {
+          project_id: pick(row, "project_id", "proyect_id", "id_proyecto", "proyecto_id", "id_proyect", "id_proyecto"),
+          model_ids: modelIds,
+          model_id: modelIds.length ? modelIds[0] : null,
+          catchment: catchmentNames.join(" · "),
+          title: pick(row, "proyecto", "title", "nombre_proyecto"),
+          abstract: pick(row, "resumen", "abstract", "descripcion", "description"),
+          url: pick(row, "url", "link"),
+          year: pick(row, "anio", "year"),
+          status: pick(row, "estado", "status")
+        };
+        project.key = projectKey(project);
+
+        modelIds.forEach(id => {
+          groupedById.set(id, [...(groupedById.get(id) || []), project]);
+        });
+
+        if (!modelIds.length) {
+          const singleId = Number(pick(row, "model_id", "id_modelo"));
+          if (Number.isFinite(singleId)) {
+            groupedById.set(singleId, [...(groupedById.get(singleId) || []), project]);
+          }
+        }
+        catchmentNames.forEach(name => {
+          const nameKey = normalizeKey(name);
+          if (!nameKey) return;
+          groupedByName.set(nameKey, [...(groupedByName.get(nameKey) || []), project]);
+        });
+      });
+
+      const isActive = (status) => {
+        const s = String(status || "").toLowerCase().trim();
+        if (!s) return true;
+        // "Proyectos en marcha" incluye activos y planificados (muchos aun no tienen URL).
+        return ["activo", "active", "en curso", "ongoing", "planificado", "planned", "proximo", "próximo"].includes(s);
+      };
+
+      return models.map(model => {
+        const list =
+          groupedById.get(Number(model.id)) ||
+          groupedByName.get(normalizeKey(model.name)) ||
+          groupedByName.get(normalizeKey(model.table_name)) ||
+          [];
+
+        return {
+          ...model,
+          active_projects: list.filter(p => isActive(p.status))
+        };
+      });
+    }
+
+    function safeArray(value) {
+      if (Array.isArray(value)) return value;
+      if (typeof value === "string" && value.trim() !== "") {
+        return value.split(",").map(v => v.trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getResources(d) {
+      return safeArray(d.resources).filter(item => item && item.title);
+    }
+
+    function resourceCount(d) {
+      return Number(d.project_count) || getResources(d).length;
+    }
+
+    function isAcademicWork(item) {
+      return /journal|conference|thesis/i.test(item.type || "");
+    }
+
+    function isThesis(item) {
+      return /thesis|tesis/i.test(`${item.type || ""} ${item.title || ""}`);
+    }
+
+    function resourceColor(count) {
+      if (count >= 5) return "#bd0026";
+      if (count >= 3) return "#f03b20";
+      if (count >= 2) return "#fd8d3c";
+      if (count >= 1) return "#feb24c";
+      return "#bdbdbd";
+    }
+
+    function isMicrocuencasLayer(d) {
+      return String(d.map_link || "").includes("microcuencas.geojson");
+    }
+
+    function splitThemes(value) {
+      return String(value || "")
+        .split(/[,/]/)
+        .map(item => themeLabel(item))
+        .filter(Boolean);
+    }
+
+    function themeLabel(value) {
+      const key = normalizeKey(value);
+      const labels = {
+        "water quality": "Calidad",
+        "water quantity": "Cantidad",
+        "calidad": "Calidad",
+        "cantidad": "Cantidad",
+        "cambios de uso de suelo": "Cambios de uso de suelo",
+        "variabilidad climatica": "Variabilidad climatica",
+        "zonas buffer": "Zonas buffer",
+        "riego": "Riego",
+        "modelo economico": "Modelo economico",
+        "agua subterranea": "Agua subterranea"
+      };
+      return labels[key] || String(value || "").trim();
+    }
+
+    function resourcesHtml(resources, compact = false) {
+      if (!resources.length) {
+        return compact ? "" : `<span class="empty-message">Sin metadatos por ahora.</span>`;
+      }
+
+      return `
+        <ul class="resource-list">
+          ${resources.map(item => {
+            const type = escapeHtml(item.type || "Link");
+            const title = escapeHtml(item.title);
+            const authors = item.authors ? `<span class="resource-authors">${escapeHtml(item.authors)}</span>` : "";
+            const yearNumber = Number(item.year);
+            const year = Number.isFinite(yearNumber) && Number.isInteger(yearNumber) && yearNumber >= 1900
+              ? ` <span class="resource-authors">${escapeHtml(yearNumber)}</span>`
+              : "";
+            const url = item.url ? escapeHtml(item.url) : "";
+            const label = url
+              ? `<a href="${url}" target="_blank" rel="noopener">${title}</a>`
+              : title;
+            return `<li><span class="resource-type">${type}:</span> ${label}${authors}${year}</li>`;
+          }).join("")}
+        </ul>
+      `;
+    }
+
+    function activeProjectsHtml(items) {
+      const list = safeArray(items).filter(p => p && (p.title || p.abstract || p.url));
+      if (!list.length) return `<span class="empty-message">Sin proyectos activos por ahora.</span>`;
+
+      return `
+        <ul class="resource-list">
+          ${list.map(p => {
+            const title = escapeHtml(p.title || "Proyecto");
+            const year = p.year ? ` <span class="resource-authors">${escapeHtml(p.year)}</span>` : "";
+            const url = p.url ? escapeHtml(p.url) : "";
+            const abstract = p.abstract ? `<div class="drawer-note" style="margin-top:0.25rem;">${escapeHtml(p.abstract)}</div>` : "";
+            const catchments = splitList(p.catchment).length
+              ? `<div class="tag-row" style="margin-top:0.25rem;">${splitList(p.catchment).map(c => `<span class="pill">${escapeHtml(c)}</span>`).join("")}</div>`
+              : "";
+            const label = url
+              ? `<a href="${url}" target="_blank" rel="noopener">${title}</a>`
+              : title;
+            return `<li>${label}${year}${catchments}${abstract}</li>`;
+          }).join("")}
+        </ul>
+      `;
+    }
+
+    function keywordsHtml(keywords) {
+      if (!keywords.length) {
+        return `<p class="drawer-note">Sin palabras clave cargadas.</p>`;
+      }
+
+      return `
+        <div class="keyword-chips">
+          ${keywords.map(keyword => `<span class="keyword-chip">${escapeHtml(keyword)}</span>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderInstitutionList(institutions) {
+      const list = document.getElementById("institutionList");
+      if (!list) return;
+
+      list.innerHTML = institutions.map((institution, index) => {
+        const name = escapeHtml(institution.name || "");
+        const item = institution.url
+          ? `<a href="${escapeHtml(institution.url)}" target="_blank" rel="noopener">${name}</a>`
+          : `<span>${name}</span>`;
+        const separator = index < institutions.length - 1
+          ? `<span class="institution-separator">|</span>`
+          : "";
+        return `${item}${separator}`;
+      }).join("");
+    }
+
+    function metadataButtonHtml(d, label = "Ver") {
+      return `
+        <button class="metadata-button" type="button" data-metadata-id="${escapeHtml(d.id)}" onclick="openMetadata('${escapeHtml(d.id)}')">
+          ${escapeHtml(label)}
+        </button>
+      `;
+    }
+
+    function openMetadata(modelId) {
+      const d = allData.find(item => String(item.id) === String(modelId));
+      if (!d) return;
+
+      const resources = getResources(d);
+      const activeProjects = safeArray(d.active_projects);
+      const drawer = document.getElementById("metadataDrawer");
+      const backdrop = document.getElementById("metadataBackdrop");
+      document.getElementById("metadataTitle").textContent = d.table_name || d.name || "Metadatos";
+      document.getElementById("metadataSubtitle").textContent =
+        `${resourceCount(d)} producto${resourceCount(d) === 1 ? "" : "s"} vinculado${resourceCount(d) === 1 ? "" : "s"}`;
+      document.getElementById("metadataBody").innerHTML = `
+        <p class="drawer-note">
+          ${activeProjects.length} proyecto${activeProjects.length === 1 ? "" : "s"} activo${activeProjects.length === 1 ? "" : "s"} ·
+          ${resources.length} publicaci&oacute;n${resources.length === 1 ? "" : "es"} / producto${resources.length === 1 ? "" : "s"} ·
+          ${safeArray(d.node_keywords).length} palabra${safeArray(d.node_keywords).length === 1 ? "" : "s"} clave
+        </p>
+        <h4>Palabras clave</h4>
+        ${keywordsHtml(safeArray(d.node_keywords))}
+        <h4>Proyectos activos</h4>
+        ${activeProjectsHtml(activeProjects)}
+        <h4>Publicaciones, informes y proyectos</h4>
+        ${resourcesHtml(resources)}
+      `;
+
+      backdrop.hidden = false;
+      requestAnimationFrame(() => {
+        backdrop.classList.add("open");
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+      });
+    }
+
+    function closeMetadata() {
+      const drawer = document.getElementById("metadataDrawer");
+      const backdrop = document.getElementById("metadataBackdrop");
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      window.setTimeout(() => {
+        if (!backdrop.classList.contains("open")) {
+          backdrop.hidden = true;
+        }
+      }, 180);
+    }
+
+    function popupHtml(d, featureProps = null) {
+      const props = featureProps || {};
+      const title = d.name || props.nombrec3 || props.popup || "Untitled";
+      const region = d.region || d.location || props.nombrec3 || "";
+      const resources = getResources(d);
+      const count = resourceCount(d);
+      const activeProjects = safeArray(d.active_projects);
+      const projectsLine = activeProjects.length
+        ? `<div class="drawer-note"><strong>Proyectos activos:</strong> ${escapeHtml(activeProjects.slice(0, 2).map(p => p.title).join(" · "))}${activeProjects.length > 2 ? " ..." : ""}</div>`
+        : "";
+
+      return `
+        <strong>${escapeHtml(title)}</strong><br>
+        ${escapeHtml(region)}<br>
+        ${escapeHtml(d.description || "")}<br>
+        ${projectsLine}
+        <strong>${count}</strong> producto${count === 1 ? "" : "s"} vinculado${count === 1 ? "" : "s"}
+        <div class="popup-resources">${metadataButtonHtml(d, "Metadatos")}</div>
+        ${d.data_link ? `<a href="${escapeHtml(d.data_link)}" target="_blank" rel="noopener">Datos</a><br>` : ""}
+        ${d.report_link ? `<a href="${escapeHtml(d.report_link)}" target="_blank" rel="noopener">Informe</a><br>` : ""}
+        ${d.publication_link ? `<a href="${escapeHtml(d.publication_link)}" target="_blank" rel="noopener">Publicaci&oacute;n</a><br>` : ""}
+        ${(d.website || d.link) ? `<a href="${escapeHtml(d.website || d.link)}" target="_blank" rel="noopener">Sitio web</a>` : ""}
+      `;
+    }
+
+    function getFilteredData() {
+      const searchValue = document.getElementById("searchInput").value.trim().toLowerCase();
+      const themeValue = document.getElementById("themeFilter").value;
+
+      return allData.filter(d => d.show_in_catalogue !== false).filter(d => {
+        const text = [
+          d.name,
+          d.table_name,
+          d.themes,
+          d.swat_model,
+          d.active_to_date,
+          d.scale,
+          d.status,
+          d.description,
+          ...(safeArray(d.keywords)),
+          ...(safeArray(d.applications)),
+          ...getResources(d).flatMap(item => [item.type, item.title])
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        const matchesSearch = !searchValue || text.includes(searchValue);
+        const matchesTheme = !themeValue || splitThemes(d.themes || d.table_themes || d.theme).includes(themeValue);
+
+        return matchesSearch && matchesTheme;
+      });
+    }
+
+    function populateFilters(data) {
+      const themeFilter = document.getElementById("themeFilter");
+
+      const catalogueData = data.filter(d => d.show_in_catalogue !== false);
+      const themes = [...new Set(catalogueData.flatMap(d => splitThemes(d.themes || d.table_themes || d.theme)))].sort();
+
+      themeFilter.innerHTML = `<option value="">Todos los temas</option>`;
+
+      themes.forEach(theme => {
+        const option = document.createElement("option");
+        option.value = theme;
+        option.textContent = theme;
+        themeFilter.appendChild(option);
+      });
+    }
+
+    function renderStats(data) {
+      const catalogueData = data.filter(d => d.show_in_catalogue !== false);
+      const institutionsCount = Array.isArray(allInstitutions) ? allInstitutions.length : 0;
+      const themes = new Set(catalogueData.flatMap(d => splitThemes(d.themes || d.table_themes || d.theme)));
+      const resources = catalogueData.flatMap(d => getResources(d));
+
+      document.getElementById("statModels").textContent = catalogueData.length;
+      document.getElementById("statInstitutions").textContent = institutionsCount;
+      document.getElementById("statThemes").textContent = themes.size;
+      document.getElementById("statAcademicWorks").textContent = resources.filter(isAcademicWork).length;
+      document.getElementById("statTheses").textContent = resources.filter(isThesis).length;
+    }
+
+    function renderModels() {
+      const filtered = getFilteredData();
+      const tbody = document.getElementById("modelsTableBody");
+      const cards = document.getElementById("modelCards");
+
+      tbody.innerHTML = "";
+      cards.innerHTML = "";
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-message">No hay modelos que coincidan con los filtros seleccionados.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach(d => {
+        const count = resourceCount(d);
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><strong>${escapeHtml(d.table_name || d.name || "")}</strong></td>
+          <td>${escapeHtml(d.themes || d.table_themes || d.theme || "")}</td>
+          <td>${escapeHtml(d.table_scale || d.scale || "")}</td>
+          <td>${escapeHtml(d.swat_model || "")}</td>
+          <td><span class="count-pill" style="background:${resourceColor(count)}; color:${count >= 2 ? "white" : "#1f2937"}">${count}</span></td>
+          <td>${metadataButtonHtml(d)}</td>
+          <td>${escapeHtml(d.active_to_date || "")}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function renderActiveProjectsSection() {
+      const container = document.getElementById("activeProjectsList");
+      if (!container) return;
+
+      const projectKeyFor = (p) =>
+        p.key ||
+        (p.url
+          ? `url:${String(p.url).toLowerCase()}`
+          : `title:${normalizeKey(p.title || "")}`);
+
+      // Build a catchment-tag map from the full dataset, so a project can show
+      // all of its catchments even when the user is filtering the table.
+      const catchmentsByKey = new Map();
+      allData
+        .flatMap(d => safeArray(d.active_projects).map(p => ({ ...p, model: d })))
+        .forEach(p => {
+          const key = projectKeyFor(p);
+          if (!key) return;
+          const set = catchmentsByKey.get(key) || new Set();
+          set.add(p.model?.table_name || p.model?.name || "");
+          catchmentsByKey.set(key, set);
+        });
+
+      const filtered = getFilteredData();
+      const rows = filtered.flatMap(d =>
+        safeArray(d.active_projects).map(p => ({ ...p, model: d }))
+      );
+
+      // Group same project across multiple catchments (same URL or same title).
+      const grouped = new Map();
+      rows.forEach(p => {
+        const key = projectKeyFor(p);
+        const entry = grouped.get(key) || {
+          key,
+          title: p.title || "Proyecto",
+          abstract: p.abstract || "",
+          url: p.url || "",
+          year: p.year || "",
+          status: p.status || "",
+          catchments: new Set()
+        };
+        const allCatchments = catchmentsByKey.get(key);
+        if (allCatchments) {
+          allCatchments.forEach(c => entry.catchments.add(c));
+        } else {
+          entry.catchments.add(p.model?.table_name || p.model?.name || "");
+        }
+        // Keep the first non-empty abstract/year we find.
+        if (!entry.abstract && p.abstract) entry.abstract = p.abstract;
+        if (!entry.year && p.year) entry.year = p.year;
+        grouped.set(key, entry);
+      });
+
+      const projects = [...grouped.values()]
+        .map(p => ({ ...p, catchments: [...p.catchments].filter(Boolean).sort() }))
+        .sort((a, b) => String(a.title).localeCompare(String(b.title)));
+
+      if (!projects.length) {
+        container.innerHTML = `<p class="empty-message">No hay proyectos activos cargados para los filtros actuales.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid-2">
+          ${projects.map(p => {
+            const title = escapeHtml(p.title || "Proyecto");
+            const abstract = escapeHtml(p.abstract || "");
+            const year = p.year ? `<span class="pill">${escapeHtml(p.year)}</span>` : "";
+            const cuencas = p.catchments.length
+              ? `<div class="tag-row">${p.catchments.map(c => `<span class="pill">${escapeHtml(c)}</span>`).join("")}</div>`
+              : "";
+            const url = p.url ? escapeHtml(p.url) : "";
+            const link = url ? `<a href="${url}" target="_blank" rel="noopener">${title}</a>` : title;
+            return `
+              <div class="card">
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                  <strong>${link}</strong>${year}
+                </div>
+                ${cuencas}
+                ${abstract ? `<p style="margin:0.5rem 0 0;">${abstract}</p>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderKeywordNetwork() {
+      const svg = document.getElementById("keywordNetwork");
+      const detail = document.getElementById("keywordNetworkDetail");
+      if (!svg) return;
+
+      const data = allData
+        .filter(d => d.show_in_catalogue !== false)
+        .filter(d => safeArray(d.node_keywords).length);
+      const keywords = [...new Set(data.flatMap(d => safeArray(d.node_keywords)))].sort();
+      const connections = [];
+      const width = Math.max(svg.clientWidth || 960, 720);
+      const rowGap = 42;
+      const height = Math.max(560, Math.max(data.length, keywords.length) * rowGap + 80);
+      const leftX = 170;
+      const rightX = width - 210;
+      const catchmentStep = (height - 100) / Math.max(data.length - 1, 1);
+      const keywordStep = (height - 100) / Math.max(keywords.length - 1, 1);
+      const catchmentY = new Map(data.map((d, index) => [d.id, 50 + index * catchmentStep]));
+      const keywordY = new Map(keywords.map((keyword, index) => [keyword, 50 + index * keywordStep]));
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+      if (detail) {
+        detail.textContent = "Selecciona una cuenca o una palabra clave para ver sus conexiones.";
+      }
+
+      const add = (tag, attrs, text = "") => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+        if (text) el.textContent = text;
+        svg.appendChild(el);
+        return el;
+      };
+
+      data.forEach(d => {
+        safeArray(d.node_keywords).forEach(keyword => {
+          const y1 = catchmentY.get(d.id);
+          const y2 = keywordY.get(keyword);
+          const catchmentId = `catchment-${d.id}`;
+          const keywordId = `keyword-${normalizeKey(keyword).replace(/[^a-z0-9]+/g, "-")}`;
+          connections.push({
+            catchmentId,
+            keywordId,
+            catchmentName: d.table_name || d.name || "",
+            keyword
+          });
+          add("line", {
+            class: "link",
+            x1: leftX,
+            y1,
+            x2: rightX,
+            y2,
+            "data-catchment": catchmentId,
+            "data-keyword": keywordId
+          });
+        });
+      });
+
+      data.forEach(d => {
+        const y = catchmentY.get(d.id);
+        const nodeId = `catchment-${d.id}`;
+        const label = d.table_name || d.name || "";
+        add("circle", {
+          class: "node catchment-node",
+          cx: leftX,
+          cy: y,
+          r: 8,
+          tabindex: 0,
+          "data-node-id": nodeId,
+          "data-node-type": "catchment",
+          "aria-label": label
+        });
+        add("text", { class: "node-label", x: leftX - 14, y: y + 4, "text-anchor": "end", "data-node-id": nodeId }, label);
+      });
+
+      keywords.forEach(keyword => {
+        const y = keywordY.get(keyword);
+        const nodeId = `keyword-${normalizeKey(keyword).replace(/[^a-z0-9]+/g, "-")}`;
+        add("circle", {
+          class: "node keyword-node",
+          cx: rightX,
+          cy: y,
+          r: 8,
+          tabindex: 0,
+          "data-node-id": nodeId,
+          "data-node-type": "keyword",
+          "aria-label": keyword
+        });
+        add("text", { class: "node-label", x: rightX + 14, y: y + 4, "data-node-id": nodeId }, keyword);
+      });
+
+      function highlight(nodeId, nodeType) {
+        const related = connections.filter(connection =>
+          nodeType === "catchment"
+            ? connection.catchmentId === nodeId
+            : connection.keywordId === nodeId
+        );
+        const relatedIds = new Set(related.flatMap(connection => [connection.catchmentId, connection.keywordId]));
+        relatedIds.add(nodeId);
+
+        svg.querySelectorAll(".link").forEach(link => {
+          const isRelated = related.some(connection =>
+            link.dataset.catchment === connection.catchmentId &&
+            link.dataset.keyword === connection.keywordId
+          );
+          link.classList.toggle("highlighted", isRelated);
+          link.classList.toggle("dimmed", !isRelated);
+        });
+
+        svg.querySelectorAll(".node, .node-label").forEach(node => {
+          const isRelated = relatedIds.has(node.dataset.nodeId);
+          node.classList.toggle("highlighted", node.dataset.nodeId === nodeId);
+          node.classList.toggle("dimmed", !isRelated);
+        });
+
+        if (detail) {
+          if (nodeType === "catchment") {
+            const name = related[0]?.catchmentName || "";
+            const list = related.map(connection => connection.keyword).join(", ");
+            detail.innerHTML = `<strong>${escapeHtml(name)}</strong>: ${escapeHtml(list)}`;
+          } else {
+            const keyword = related[0]?.keyword || "";
+            const list = related.map(connection => connection.catchmentName).join(", ");
+            detail.innerHTML = `<strong>${escapeHtml(keyword)}</strong>: ${escapeHtml(list)}`;
+          }
+        }
+      }
+
+      svg.querySelectorAll(".node").forEach(node => {
+        node.addEventListener("mouseenter", () => highlight(node.dataset.nodeId, node.dataset.nodeType));
+        node.addEventListener("focus", () => highlight(node.dataset.nodeId, node.dataset.nodeType));
+        node.addEventListener("click", () => highlight(node.dataset.nodeId, node.dataset.nodeType));
+      });
+    }
+
+    function renderPublicationHistogram() {
+      const svg = document.getElementById("publicationHistogram");
+      if (!svg) return;
+
+      const rows = getFilteredData()
+        .flatMap(d => getResources(d))
+        .filter(item => {
+          const year = Number(item.year);
+          return Number.isFinite(year) && Number.isInteger(year) && year >= 1900;
+        });
+
+      const publicationKey = (item) => {
+        const year = Number(item.year);
+        const url = String(item.url || "").trim().toLowerCase();
+        if (url) return `url:${url}|${year}`;
+        const title = normalizeKey(item.title || "");
+        const authors = normalizeKey(item.authors || "");
+        return `t:${title}|a:${authors}|${year}`;
+      };
+
+      // Deduplicate publications across catchments (same URL/DOI or same title+authors+year).
+      const unique = new Map();
+      rows.forEach(item => {
+        unique.set(publicationKey(item), item);
+      });
+
+      const counts = new Map();
+      [...unique.values()].forEach(item => {
+        const year = Number(item.year);
+        counts.set(year, (counts.get(year) || 0) + 1);
+      });
+
+      const years = [...counts.keys()].sort((a, b) => a - b);
+      const width = Math.max(svg.clientWidth || 760, 520);
+      const height = 300;
+      const margin = { top: 24, right: 24, bottom: 44, left: 42 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+      const maxCount = Math.max(...counts.values(), 1);
+      const barGap = 12;
+      const barWidth = years.length ? Math.max(18, (innerWidth - barGap * (years.length - 1)) / years.length) : 0;
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+
+      const add = (tag, attrs, text = "") => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+        if (text) el.textContent = text;
+        svg.appendChild(el);
+        return el;
+      };
+
+      add("line", {
+        x1: margin.left,
+        y1: margin.top + innerHeight,
+        x2: width - margin.right,
+        y2: margin.top + innerHeight,
+        stroke: "#9db7c3"
+      });
+      add("line", {
+        x1: margin.left,
+        y1: margin.top,
+        x2: margin.left,
+        y2: margin.top + innerHeight,
+        stroke: "#9db7c3"
+      });
+
+      if (!years.length) {
+        add("text", { x: width / 2, y: height / 2, "text-anchor": "middle" }, "Agrega años en data/resources.json para ver el histograma.");
+        return;
+      }
+
+      years.forEach((year, index) => {
+        const count = counts.get(year);
+        const x = margin.left + index * (barWidth + barGap);
+        const barHeight = (count / maxCount) * innerHeight;
+        const y = margin.top + innerHeight - barHeight;
+        add("rect", { class: "bar", x, y, width: barWidth, height: barHeight, rx: 4 });
+        add("text", { x: x + barWidth / 2, y: y - 6, "text-anchor": "middle" }, String(count));
+        add("text", { x: x + barWidth / 2, y: margin.top + innerHeight + 20, "text-anchor": "middle" }, String(year));
+      });
+    }
+
+    function initMap() {
+      if (map) return;
+
+      map = L.map("map", {
+        center: URUGUAY_VIEW.center,
+        zoom: URUGUAY_VIEW.zoom,
+        maxBounds: URUGUAY_VIEW.bounds,
+        maxBoundsViscosity: 1.0
+      });
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+
+      L.control.scale({ imperial: false }).addTo(map);
+
+      markersLayer = L.layerGroup().addTo(map);
+      geojsonLayerGroup = L.layerGroup().addTo(map);
+
+      const legend = L.control({ position: "bottomright" });
+      legend.onAdd = function() {
+        const div = L.DomUtil.create("div", "map-legend");
+        div.innerHTML = `
+          <strong>Productos vinculados</strong>
+          <div class="legend-row"><span class="legend-swatch" style="background:${resourceColor(0)}"></span>0</div>
+          <div class="legend-row"><span class="legend-swatch" style="background:${resourceColor(1)}"></span>1</div>
+          <div class="legend-row"><span class="legend-swatch" style="background:${resourceColor(2)}"></span>2</div>
+          <div class="legend-row"><span class="legend-swatch" style="background:${resourceColor(3)}"></span>3-4</div>
+          <div class="legend-row"><span class="legend-swatch" style="background:${resourceColor(5)}"></span>5+</div>
+        `;
+        return div;
+      };
+      legend.addTo(map);
+    }
+
+    async function renderMap() {
+      const filtered = getFilteredData();
+      initMap();
+
+      markersLayer.clearLayers();
+      geojsonLayerGroup.clearLayers();
+
+      const bounds = L.latLngBounds([]);
+      const mapData = [...filtered].sort((a, b) =>
+        Number(isMicrocuencasLayer(a)) - Number(isMicrocuencasLayer(b))
+      );
+
+      for (const d of mapData) {
+        const count = resourceCount(d);
+        const color = resourceColor(count);
+
+        if (d.map_link) {
+          try {
+            const response = await fetch(d.map_link);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            const geojsonData = await response.json();
+
+            const layer = L.geoJSON(geojsonData, {
+              style: {
+                color: "#1f2937",
+                weight: 2,
+                fillColor: color,
+                fillOpacity: count ? 0.48 : 0.18
+              },
+              onEachFeature: function(feature, featureLayer) {
+                featureLayer.bindPopup(popupHtml(d, feature.properties));
+              }
+            }).addTo(geojsonLayerGroup);
+
+            if (isMicrocuencasLayer(d) && layer.bringToFront) {
+              layer.bringToFront();
+            }
+
+            if (layer.getBounds && layer.getBounds().isValid()) {
+              bounds.extend(layer.getBounds());
+            }
+          } catch (error) {
+            console.error(`Error al cargar ${d.map_link}:`, error);
+          }
+        }
+      }
+
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [20, 20] });
+      } else {
+        map.fitBounds(URUGUAY_VIEW.bounds, { padding: [10, 10] });
+      }
+    }
+
+    async function initPage() {
+      try {
+        const models = await loadData();
+        allResources = await loadResources();
+        allInstitutions = await loadInstitutions();
+        allKeywords = await loadKeywords();
+        allProjects = await loadProjectsCsv();
+        allData = attachActiveProjects(attachKeywords(attachResources(models, allResources), allKeywords), allProjects);
+
+        renderInstitutionList(allInstitutions);
+        populateFilters(allData);
+        renderStats(allData);
+        renderModels();
+        await renderMap();
+        renderKeywordNetwork();
+        renderPublicationHistogram();
+        renderActiveProjectsSection();
+
+        document.getElementById("searchInput").addEventListener("input", async () => {
+          renderModels();
+          await renderMap();
+          renderKeywordNetwork();
+          renderPublicationHistogram();
+          renderActiveProjectsSection();
+        });
+
+        document.getElementById("themeFilter").addEventListener("change", async () => {
+          renderModels();
+          await renderMap();
+          renderKeywordNetwork();
+          renderPublicationHistogram();
+          renderActiveProjectsSection();
+        });
+
+        window.addEventListener("resize", () => {
+          renderKeywordNetwork();
+          renderPublicationHistogram();
+        });
+
+        document.getElementById("timelineToggle").addEventListener("click", () => {
+          const panel = document.getElementById("timelinePanel");
+          const button = document.getElementById("timelineToggle");
+          const isOpen = panel.classList.toggle("open");
+          button.setAttribute("aria-expanded", String(isOpen));
+          button.innerHTML = isOpen
+            ? "Ocultar l&iacute;nea de tiempo"
+            : "Ver l&iacute;nea de tiempo";
+        });
+
+        document.addEventListener("click", event => {
+          const button = event.target.closest("[data-metadata-id]");
+          if (button) {
+            openMetadata(button.dataset.metadataId);
+          }
+        });
+
+        document.getElementById("metadataClose").addEventListener("click", closeMetadata);
+        document.getElementById("metadataBackdrop").addEventListener("click", closeMetadata);
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") closeMetadata();
+        });
+      } catch (error) {
+        console.error("Error initializing page:", error);
+        document.getElementById("modelsTableBody").innerHTML = `
+          <tr>
+            <td colspan="7">
+              No se pudieron cargar los datos del sitio.<br>
+              Ruta esperada: <code>${DATA_URL}</code><br>
+              Error: <code>${error.message}</code>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    initPage();
+  </script>
+
+</body>
+</html>
